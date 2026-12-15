@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Namrata Gupta — namrata.os</title>
+  <meta name="description" content="Namrata Gupta — software engineer, 9+ years. Builds production AI: the agentic pipeline behind a proactive Microsoft Teams agent." />
+  <meta property="og:title" content="Namrata Gupta — I build systems that think." />
+  <meta property="og:description" content="Four releases, nine years: from enterprise systems to agentic AI at Microsoft." />
+  <meta name="theme-color" content="#06080b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306080b'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='16' fill='%236cf0a4'%3E%3E_%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== BOOT SEQUENCE ========== -->
+  <div id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <pre id="boot-log"></pre>
+      <div id="boot-title">
+        <div class="boot-name">NAMRATA.OS</div>
+        <div class="boot-ver">v4.0 · agentic_intelligence</div>
+      </div>
+    </div>
+    <button id="boot-skip" type="button">skip boot ›</button>
+  </div>
+
+  <!-- ========== VERSION RAIL ========== -->
+  <nav class="rail" aria-label="Chapters">
+    <a href="#top" data-rail="top"><span class="dot"></span><span class="lbl">boot</span></a>
+    <a href="#v1" data-rail="v1" style="--c:var(--v1)"><span class="dot"></span><span class="lbl">v1.0</span></a>
+    <a href="#v2" data-rail="v2" style="--c:var(--v2)"><span class="dot"></span><span class="lbl">v2.0</span></a>
+    <a href="#v3" data-rail="v3" style="--c:var(--v3)"><span class="dot"></span><span class="lbl">v3.0</span></a>
+    <a href="#v4" data-rail="v4" style="--c:var(--v4)"><span class="dot"></span><span class="lbl">v4.0</span></a>
+    <a href="#impact" data-rail="impact"><span class="dot"></span><span class="lbl">impact</span></a>
+    <a href="#v5" data-rail="v5" style="--c:#fff"><span class="dot"></span><span class="lbl">v5.0</span></a>
+  </nav>
+
+  <header class="topbar">
+    <a href="#top" class="brand"><span class="prompt">&gt;_</span> namrata.os</a>
+    <div class="topbar-actions">
+      <button class="chip" data-open="quick" type="button">Quick view</button>
+      <a class="chip" href="#terminal">Terminal</a>
+      <a class="chip chip-solid" href="assets/Namrata_Gupta_Resume.pdf" download data-pdf hidden>Résumé ↓</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section id="top" class="hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow mono reveal">namrata.os — running since 2017 — current release v4.0</p>
+        <h1 class="hero-name reveal">Namrata Gupta</h1>
+        <p class="hero-line serif reveal">I started by making enterprise systems run.<br /><em>Now I build systems that think.</em></p>
+        <p class="hero-sub reveal">Software engineer, 9+ years. At Microsoft I designed and built the agentic pipeline behind a proactive Teams AI agent: a small‑to‑large model cascade, an LLM orchestrator, tool calling, retrieval, MCP, evaluation and Responsible&nbsp;AI. I own it from design to production rollout.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#prologue">▶ Run the story</a>
+          <button class="btn" data-open="quick" type="button">Skip the story — quick view</button>
+          <a class="btn btn-ghost" href="#terminal">&gt;_ Open terminal</a>
+        </div>
+      </div>
+      <div class="scroll-hint mono" aria-hidden="true">scroll ↓</div>
+    </section>
+
+    <!-- ========== PROLOGUE ========== -->
+    <section id="prologue" class="prologue">
+      <div class="wrap narrow">
+        <p class="mono dim reveal">$ git log --oneline namrata.os</p>
+        <h2 class="serif big reveal">Every system has a version history.</h2>
+        <p class="lead reveal">This is mine: four releases over nine years, each rebuilt around a harder question than the last. Each one shipped with something the next one needed.</p>
+        <ol class="changelog-mini mono reveal">
+          <li style="--c:var(--v1)"><b>v1.0</b> enterprise_systems <span>2017</span></li>
+          <li style="--c:var(--v2)"><b>v2.0</b> distributed_core <span>2019</span></li>
+          <li style="--c:var(--v3)"><b>v3.0</b> founder_mode <span>2021</span></li>
+          <li style="--c:var(--v4)"><b>v4.0</b> agentic_intelligence <span>2024</span></li>
+          <li style="--c:#fff" class="blink-row"><b>v5.0</b> loading<span class="ellipsis"></span> <span>next</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== v1 ========== -->
+    <section id="v1" class="chapter" style="--c:var(--v1)">
+      <div class="wrap">
+        <div class="ch-head reveal">
+          <span class="ver mono">v1.0</span>
+          <span class="mod mono">module: enterprise_systems</span>
+          <span class="when mono">Microsoft · Technical Consultant · Jul 2017 – Jul 2019</span>
+        </div>
+        <h2 class="ch-title serif reveal">Learning how the world runs.</h2>
+        <p class="ch-q mono reveal">// How do you replace a system an entire business depends on?</p>
+        <div class="ch-body">
+          <div class="ch-story reveal">
+            <p>My first production system wasn't an app. It was the supply chain of <strong>Farmlands, New Zealand's largest farming co‑op</strong>. Their legacy systems ran the business, and my job was to help replace them with cloud‑based Dynamics&nbsp;365 ERP without the business stopping.</p>
+            <p>At <strong>Columbia Sportswear</strong> I was the subject‑matter expert for the Retail module: inventory, point of sale, data and reporting. I learned early that systems are only as good as how the people who rely on them experience them.</p>
+          </div>
+          <div class="metrics reveal">
+            <div class="metric"><div class="num" data-count="28" data-prefix="$" data-suffix="M">$0M</div><div class="cap">saved by replacing Farmlands' legacy supply chain</div></div>
+            <div class="metric"><div class="num" data-count="60" data-prefix="up to " data-suffix="%">0%</div><div class="cap">lower operational costs for clients with cloud solutions</div></div>
+          </div>
+        </div>
+        <ul class="diff mono reveal">
+          <li><i>+</i> Dynamics 365 ERP replacing legacy supply chain management at Farmlands</li>
+          <li><i>+</i> Retail SME at Columbia Sportswear: inventory, POS development, custom reporting and analytics</li>
+          <li><i>+</i> Logic Apps moving data seamlessly between ERP modules</li>
+          <li><i>+</i> Release management with Microsoft's Sure Step 365, built for high user adoption</li>
+        </ul>
+        <p class="ships mono reveal"><span>ships with →</span> a deep respect for the people on the other side of the system.</p>
+      </div>
+    </section>
+
+    <!-- ========== v2 ========== -->
+    <section id="v2" class="chapter" style="--c:var(--v2)">
+      <div class="wrap">
+        <div class="ch-head reveal">
+          <span class="ver mono">v2.0</span>
+          <span class="mod mono">module: distributed_core</span>
+          <span class="when mono">CasaOne · Software Engineer · Jul 2019 – Dec 2020</span>
+        </div>
+        <h2 class="ch-title serif reveal">Breaking the monolith.</h2>
+        <p class="ch-q mono reveal">// What do you do when the system is what slows the company down?</p>
+        <div class="ch-body">
+          <div class="ch-story reveal">
+            <p>At CasaOne, everything lived in one monolith. Every deploy was a risk, every new product initiative waited its turn, and <strong>10+ critical bugs a month</strong> had become normal.</p>
+            <p>I helped pull it apart into microservices, and rebuilt the <strong>Order Management System as an event‑driven distributed system</strong> that could flex with peak demand. Then the work that mattered most to the company: a new credit service and a sale‑leaseback service, built test‑first, that helped <strong>secure $50M in debt financing from Credit Suisse</strong>.</p>
+          </div>
+          <div class="metrics reveal">
+            <div class="metric"><div class="num" data-count="50" data-prefix="$" data-suffix="M">$0M</div><div class="cap">debt financing enabled by the credit services</div></div>
+            <div class="metric"><div class="num" data-count="2" data-suffix="×">0×</div><div class="cap">faster time to market for new product initiatives</div></div>
+            <div class="metric"><div class="num">10+ → 2–3</div><div class="cap">critical bugs per month</div></div>
+            <div class="metric"><div class="num" data-count="50" data-prefix="+" data-suffix="%">+0%</div><div class="cap">more peak‑time load handled by the new OMS</div></div>
+          </div>
+        </div>
+        <ul class="diff mono reveal">
+          <li><i>−</i> monolith with shared deploys</li>
+          <li><i>+</i> microservices with independent deployment and development</li>
+          <li><i>+</i> event‑driven Order Management System</li>
+          <li><i>+</i> credit service and sale‑leaseback service, built with TDD</li>
+          <li><i>+</i> day‑to‑day mentorship for an engineer on the team</li>
+        </ul>
+        <button class="case-btn mono reveal" data-open="case-casaone" type="button">▸ open case study: monolith → microservices</button>
+        <p class="ships mono reveal"><span>ships with →</span> the instinct to design for change, not just for today's load.</p>
+      </div>
+    </section>
+
+    <!-- ========== v3 ========== -->
+    <section id="v3" class="chapter" style="--c:var(--v3)">
+      <div class="wrap">
+        <div class="ch-head reveal">
+          <span class="ver mono">v3.0</span>
+          <span class="mod mono">module: founder_mode</span>
+          <span class="when mono">Jobget · Senior Software Engineer (Founding Engineer) · Jan 2021 – Aug 2024</span>
+        </div>
+        <h2 class="ch-title serif reveal">Building from zero.</h2>
+        <p class="ch-q mono reveal">// What happens when there is no one else to build it?</p>
+        <div class="ch-body">
+          <div class="ch-story reveal">
+            <p>As a founding engineer, I was there before the systems were. Payments, search, dashboards, data ingestion, the event backbone, the infrastructure: there was no platform team to hand things to. <strong>If it mattered, I owned it.</strong></p>
+            <p>I integrated Stripe and led the first monetization strategy, which contributed <strong>20% of marketplace revenue</strong>. I rebuilt the internal dashboards from scratch, from <strong>3 seconds to under 400 milliseconds</strong>. I re‑engineered job search on Elasticsearch for partner integrations, and engagement rose by up to <strong>32%</strong>. Along the way I hired, mentored, set the engineering bar, and carried the pager.</p>
+          </div>
+          <div class="metrics reveal">
+            <div class="metric"><div class="num" data-count="20" data-suffix="%">0%</div><div class="cap">of marketplace revenue from the Stripe monetization I led</div></div>
+            <div class="metric"><div class="num"><span class="strike">3s</span> → <span data-count="400" data-prefix="&lt;" data-suffix="ms" data-from="3000">&lt;3000ms</span></div><div class="cap">dashboard load time, rebuilt in React and GraphQL</div></div>
+            <div class="metric"><div class="num" data-count="32" data-prefix="+" data-suffix="%">+0%</div><div class="cap">job seeker engagement from the Elasticsearch search API</div></div>
+            <div class="metric"><div class="num" data-count="3" data-suffix="×">0×</div><div class="cap">load sustained by the rewritten resume service</div></div>
+          </div>
+        </div>
+        <ul class="diff mono reveal">
+          <li><i>+</i> Kafka event‑driven architecture linking jobs, application tracking and billing</li>
+          <li><i>+</i> scheduled XML feed ingestion from external job boards and employers</li>
+          <li><i>+</i> infrastructure as code on Amazon EKS (Kubernetes)</li>
+          <li><i>+</i> message‑digest service, so fewer messages went unread</li>
+          <li><i>+</i> interviews, onboarding, and mentoring 2–3 engineers day to day</li>
+          <li><i>+</i> code review standards, on‑call and incident response for core services</li>
+        </ul>
+        <button class="case-btn mono reveal" data-open="case-jobget" type="button">▸ open case study: founding engineer at Jobget</button>
+        <p class="ships mono reveal"><span>ships with →</span> end‑to‑end ownership as a default setting.</p>
+      </div>
+    </section>
+
+    <!-- ========== v4 ========== -->
+    <section id="v4" class="chapter chapter-hero" style="--c:var(--v4)">
+      <div class="wrap">
+        <div class="ch-head reveal">
+          <span class="ver mono">v4.0</span>
+          <span class="mod mono">module: agentic_intelligence</span>
+          <span class="when mono">Microsoft · Software Engineer 2 · Nov 2024 – Present</span>
+        </div>
+        <h2 class="ch-title serif reveal">Teaching software to pay attention.</h2>
+        <p class="ch-q mono reveal">// How do you build an agent that knows when to act and when to stay quiet?</p>
+        <div class="ch-body">
+          <div class="ch-story reveal">
+            <p>A proactive AI agent in Microsoft Teams has to read a constant stream of conversation and act on only a small part of it. Sending everything to a large model is slow, expensive and noisy.</p>
+            <p>So I designed and built a <strong>two‑stage inference pipeline</strong>. First, a small language model screens messages for relevance. Only what matters reaches an <strong>LLM orchestrator</strong>, which pursues a goal through iterative tool calls (conversation history, chats, channels, live meetings and transcripts, web search, planning, several of them served over <strong>MCP</strong>) until it reaches a decision, such as scheduling a meeting from a natural‑language conversation.</p>
+            <p>Then I made it trustworthy: an evaluation harness with golden datasets and LLM‑as‑a‑judge, Responsible AI safety evaluations across harm categories, localization, and a ring‑based rollout across Teams' multi‑tenant environment.</p>
+          </div>
+          <figure class="funnel reveal" aria-label="Of every 100 messages, the SLM cascade passes about 10 to the LLM">
+            <div class="funnel-top mono"><span>incoming messages</span><span id="funnel-in">100</span></div>
+            <div class="dots" id="dots"></div>
+            <div class="funnel-gate mono"><span>SLM relevance cascade</span></div>
+            <div class="funnel-bottom mono"><span>reach the LLM orchestrator</span><span id="funnel-out">10</span></div>
+            <figcaption class="mono dim">illustrative: the cascade cut downstream token consumption by 90%</figcaption>
+          </figure>
+        </div>
+        <div class="metrics metrics-row reveal">
+          <div class="metric"><div class="num" data-count="90" data-prefix="−" data-suffix="%">−0%</div><div class="cap">downstream token consumption</div></div>
+          <div class="metric"><div class="num" data-count="10" data-prefix="−" data-suffix="%">−0%</div><div class="cap">cost of goods sold (COGS)</div></div>
+          <div class="metric"><div class="num" data-count="2" data-suffix="">0</div><div class="cap">engineers mentored, onboarded and ramped to owning projects</div></div>
+          <div class="metric"><div class="num">E2E</div><div class="cap">ownership from preprocessing to production rollout and on‑call</div></div>
+        </div>
+        <ul class="diff mono reveal">
+          <li><i>+</i> SLM → LLM model cascade with an LLM orchestrator and structured output validation</li>
+          <li><i>+</i> tool layer: retrieval, web search, planning, with MCP servers</li>
+          <li><i>+</i> token‑aware and time‑aware chunking, SLM prompt design for intent and reasoning</li>
+          <li><i>+</i> synthetic data generation and labeling, offline and online evals, LLM‑as‑a‑judge</li>
+          <li><i>+</i> Kusto and Power BI dashboards for regressions and prompt iteration</li>
+          <li><i>+</i> DSB safety evaluations (hate, sexual harm, violence, self‑harm, jailbreaking, grounding)</li>
+          <li><i>+</i> rings, flights for A/B tests, feature flags, change gates and rollback controls</li>
+          <li><i>+</i> Trusted UI for critical authentication flows across clouds</li>
+          <li><i>+</i> leads design reviews; the go‑to engineer for the system across partner teams</li>
+        </ul>
+        <button class="case-btn mono reveal" data-open="case-teams" type="button">▸ open case study: the proactive Teams agent</button>
+        <p class="ships mono reveal"><span>ships with →</span> AI that is fast, affordable, measurable, and safe enough to trust.</p>
+      </div>
+    </section>
+
+    <!-- ========== IMPACT ========== -->
+    <section id="impact" class="impact">
+      <div class="wrap">
+        <p class="mono dim reveal">$ namrata.os --impact --all-versions</p>
+        <h2 class="serif big reveal">Impact, compiled.</h2>
+        <div class="impact-grid reveal">
+          <div class="tile" style="--c:var(--v4)"><div class="num" data-count="90" data-prefix="−" data-suffix="%">−0%</div><div class="cap">LLM tokens, via SLM cascade</div></div>
+          <div class="tile" style="--c:var(--v2)"><div class="num" data-count="50" data-prefix="$" data-suffix="M">$0M</div><div class="cap">financing enabled by credit services</div></div>
+          <div class="tile" style="--c:var(--v1)"><div class="num" data-count="28" data-prefix="$" data-suffix="M">$0M</div><div class="cap">saved in ERP modernization</div></div>
+          <div class="tile" style="--c:var(--v3)"><div class="num" data-count="20" data-suffix="%">0%</div><div class="cap">of marketplace revenue from payments</div></div>
+          <div class="tile" style="--c:var(--v3)"><div class="num" data-count="7.5" data-suffix="×" data-decimals="1">0×</div><div class="cap">faster dashboards (3s → under 400ms)</div></div>
+          <div class="tile" style="--c:var(--v2)"><div class="num" data-count="2" data-suffix="×">0×</div><div class="cap">faster time to market</div></div>
+          <div class="tile" style="--c:var(--v3)"><div class="num" data-count="32" data-prefix="+" data-suffix="%">+0%</div><div class="cap">search engagement</div></div>
+          <div class="tile" style="--c:#fff"><div class="num" data-count="9" data-suffix="+">0+</div><div class="cap">years shipping to production</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="modules" class="modules">
+      <div class="wrap">
+        <p class="mono dim reveal">$ namrata.os --list-modules</p>
+        <h2 class="serif big reveal">Installed modules.</h2>
+        <div class="mod-grid reveal">
+          <div class="modcard" style="--c:var(--v4)">
+            <h3 class="mono">ai_ml/</h3>
+            <p>LLM/SLM systems · model cascades · agentic orchestration · tool calling · RAG · MCP · prompt engineering · synthetic data & labeling · offline & online evaluation · LLM‑as‑a‑judge · eval harness design · Responsible AI (DSB)</p>
+          </div>
+          <div class="modcard" style="--c:var(--v3)">
+            <h3 class="mono">backend/</h3>
+            <p>REST · GraphQL · microservices · event‑driven architecture · Kafka · Redis · Elasticsearch · MySQL · MongoDB · InfluxDB</p>
+          </div>
+          <div class="modcard" style="--c:var(--v2)">
+            <h3 class="mono">cloud_devops/</h3>
+            <p>Azure · AWS (Lambda, EKS, ECS, S3, SQS, SNS, Kinesis, API Gateway, Cognito…) · GCP · Docker · Kubernetes · Terraform · CircleCI · Jenkins · Grafana</p>
+          </div>
+          <div class="modcard" style="--c:var(--v1)">
+            <h3 class="mono">languages/</h3>
+            <p>Python · Go · TypeScript · Node.js · C# (ASP.NET) · C · C++ · X++ · React · Next.js</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TERMINAL ========== -->
+    <section id="terminal" class="term-section">
+      <div class="wrap">
+        <p class="mono dim reveal">$ ssh guest@namrata.os</p>
+        <h2 class="serif big reveal">Prefer the command line?</h2>
+        <p class="lead reveal">Explore the system yourself. Type <code>help</code> to start.</p>
+        <div class="terminal reveal" id="term">
+          <div class="term-bar"><span></span><span></span><span></span><b class="mono">guest@namrata.os: ~</b></div>
+          <div class="term-out mono" id="term-out" aria-live="polite"></div>
+          <form class="term-in mono" id="term-form" autocomplete="off">
+            <label for="term-input" class="prompt">guest@namrata.os:~$</label>
+            <input id="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" />
+          </form>
+          <div class="term-hints mono">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="ls versions">ls versions</button>
+            <button type="button" data-cmd="cat v4">cat v4</button>
+            <button type="button" data-cmd="impact">impact</button>
+            <button type="button" data-cmd="contact">contact</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== v5 / CTA ========== -->
+    <section id="v5" class="finale">
+      <div class="wrap narrow center">
+        <p class="mono dim reveal">$ namrata.os --upgrade</p>
+        <div class="loader mono reveal" aria-hidden="true"><span class="bar"><i></i></span> v5.0 loading…</div>
+        <h2 class="serif huge reveal">The next release ships<br /><em>with your team.</em></h2>
+        <p class="lead reveal">Whether you're building agentic AI at scale, starting something from zero, or scaling the platform underneath it all, I'd love to hear what you're working on.</p>
+        <div class="hero-cta center reveal">
+          <a class="btn btn-primary" href="mailto:namratag0508@gmail.com">✉ namratag0508@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/NamrataGupta05" target="_blank" rel="noopener">in / LinkedIn</a>
+          <a class="btn btn-ghost" href="assets/Namrata_Gupta_Resume.pdf" download data-pdf hidden>Résumé (PDF) ↓</a>
+        </div>
+        <p class="mono dim small reveal">Based in Canada · authorized to work in the United States, no sponsorship required.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>namrata.os v4.0 · built by hand, no frameworks</span>
+    <span>exit code 0</span>
+  </footer>
+
+  <a href="#terminal" class="fab mono" aria-label="Open terminal">&gt;_</a>
+
+  <!-- ========== QUICK VIEW ========== -->
+  <dialog id="quick" class="modal">
+    <div class="modal-inner">
+      <button class="close" data-close type="button" aria-label="Close">×</button>
+      <p class="mono dim">$ namrata.os --quick-view</p>
+      <h2 class="serif">Namrata Gupta</h2>
+      <p class="qv-sub">Software engineer · 9+ years · production AI systems and enterprise‑scale platforms<br />
+        <a href="mailto:namratag0508@gmail.com">namratag0508@gmail.com</a> · <a href="https://www.linkedin.com/in/NamrataGupta05" target="_blank" rel="noopener">LinkedIn</a><span data-pdf hidden> · <a href="assets/Namrata_Gupta_Resume.pdf" download>PDF</a></span></p>
+      <div class="qv-role"><h3>Software Engineer 2 · Microsoft <span>Nov 2024 – Present</span></h3>
+        <ul><li>Designed and built the two‑stage inference pipeline for a proactive Teams AI agent: an SLM relevance cascade (−90% downstream tokens, −10% COGS) fronting an LLM orchestrator with iterative tool calls.</li>
+          <li>Built the tool layer (retrieval across chats, channels, meetings and transcripts; web search; planning), with several tools served over MCP.</li>
+          <li>Built the offline and online evaluation harness (golden datasets, LLM‑as‑a‑judge, regression tracking) plus synthetic data pipelines; ran DSB Responsible AI evaluations.</li>
+          <li>Rolled out across Teams' multi‑tenant environment with rings, flights, feature flags and change gates. Mentors two engineers, leads design reviews, owns on‑call.</li></ul></div>
+      <div class="qv-role"><h3>Senior Software Engineer (Founding) · Jobget <span>Jan 2021 – Aug 2024</span></h3>
+        <ul><li>Integrated Stripe and led initial monetization, reaching 20% of marketplace revenue.</li>
+          <li>Rebuilt internal dashboards in React and GraphQL, cutting load times from 3s to under 400ms. Rebuilt job search on Elasticsearch for partners, raising engagement by up to 32%.</li>
+          <li>Built a Kafka event‑driven architecture, XML feed ingestion, and IaC on EKS. Rewrote the resume service to sustain 3× load.</li>
+          <li>Interviewed, onboarded and mentored 2–3 engineers. Set review standards and owned on‑call.</li></ul></div>
+      <div class="qv-role"><h3>Software Engineer · CasaOne <span>Jul 2019 – Dec 2020</span></h3>
+        <ul><li>Split a monolith into microservices: time to market halved, critical bugs cut from 10+ to 2–3 a month.</li>
+          <li>Rebuilt the Order Management System as an event‑driven distributed system, handling 50% more peak load.</li>
+          <li>Built credit and sale‑leaseback services (TDD) that helped secure $50M in debt financing from Credit Suisse.</li></ul></div>
+      <div class="qv-role"><h3>Technical Consultant · Microsoft <span>Jul 2017 – Jul 2019</span></h3>
+        <ul><li>Replaced Farmlands' legacy supply chain systems with Dynamics 365 ERP, saving $28M.</li>
+          <li>Retail module SME for Columbia Sportswear. Designed cloud solutions that cut client operating costs by up to 60%.</li></ul></div>
+      <div class="qv-role"><h3>B.Tech, Computer Science & Engineering · IGDTUW <span>2017</span></h3></div>
+    </div>
+  </dialog>
+
+  <!-- ========== CASE: TEAMS ========== -->
+  <dialog id="case-teams" class="modal case" style="--c:var(--v4)">
+    <div class="modal-inner">
+      <button class="close" data-close type="button" aria-label="Close">×</button>
+      <p class="mono dim">case_study / v4.0 / proactive-teams-agent.md</p>
+      <h2 class="serif">The proactive Teams agent</h2>
+      <p class="case-lede">An AI agent that reads Teams conversations and acts without being asked. It has to be accurate, inexpensive, and safe across Teams' multi‑tenant environment.</p>
+
+      <h3 class="mono">01 · the problem</h3>
+      <p>Most messages don't need an agent. Running a large model on all of them would be expensive in tokens and cost of goods sold, and would make the agent noisy. The agent needed to work out <em>when</em> to engage before working out <em>what</em> to do.</p>
+
+      <h3 class="mono">02 · the architecture</h3>
+      <svg class="diagram" viewBox="0 0 760 330" role="img" aria-label="Pipeline: messages are preprocessed and chunked, filtered by an SLM relevance cascade, then an LLM orchestrator loops through tool calls before structured output validation and action. An evaluation loop feeds back into prompts.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="currentColor"/></marker></defs>
+        <g class="node"><rect x="10" y="40" width="120" height="56" rx="8"/><text x="70" y="64">Teams</text><text x="70" y="82" class="s">messages</text></g>
+        <g class="node"><rect x="160" y="40" width="130" height="56" rx="8"/><text x="225" y="64">Preprocess</text><text x="225" y="82" class="s">smart chunking</text></g>
+        <g class="node hot"><rect x="320" y="40" width="130" height="56" rx="8"/><text x="385" y="64">SLM cascade</text><text x="385" y="82" class="s">relevance · intent</text></g>
+        <g class="node hot"><rect x="480" y="40" width="130" height="56" rx="8"/><text x="545" y="64">LLM orchestrator</text><text x="545" y="82" class="s">goal → tool loop</text></g>
+        <g class="node"><rect x="640" y="40" width="110" height="56" rx="8"/><text x="695" y="64">Validate</text><text x="695" y="82" class="s">structured output</text></g>
+        <path class="flow" d="M130 68 H158"/><path class="flow" d="M290 68 H318"/><path class="flow" d="M450 68 H478"/><path class="flow" d="M610 68 H638"/>
+        <text x="464" y="36" class="tag">~10% pass</text>
+        <path class="flow" d="M545 96 V140"/><path class="flow back" d="M520 140 V98"/>
+        <g class="node tool"><rect x="400" y="142" width="290" height="70" rx="8"/><text x="545" y="164">Tools (several via MCP servers)</text><text x="545" y="184" class="s">history · chats · channels · live meetings</text><text x="545" y="200" class="s">transcripts · web search · planning</text></g>
+        <path class="flow" d="M695 96 V250 H610"/>
+        <g class="node"><rect x="480" y="232" width="130" height="50" rx="8"/><text x="545" y="254">Action</text><text x="545" y="270" class="s">e.g. schedule a meeting</text></g>
+        <g class="node eval"><rect x="10" y="150" width="360" height="132" rx="8"/><text x="190" y="172">Evaluation &amp; safety loop</text>
+          <text x="190" y="196" class="s">synthetic data + labeling → golden datasets</text>
+          <text x="190" y="214" class="s">offline evals · online LLM‑as‑a‑judge</text>
+          <text x="190" y="232" class="s">precision · recall · behavioral correctness</text>
+          <text x="190" y="250" class="s">Kusto + Power BI → prompt iteration</text>
+          <text x="190" y="268" class="s">DSB Responsible AI evaluations · localization</text></g>
+        <path class="flow back" d="M370 170 H385 V98"/>
+        <text x="380" y="318" class="tag">rollout: rings · flights (A/B) · feature flags · change gates · rollback controls</text>
+      </svg>
+
+      <h3 class="mono">03 · key decisions</h3>
+      <ul class="case-list">
+        <li><b>A cascade, not one model.</b> A small language model handles relevance and intent cheaply, so the expensive orchestrator only sees what matters. The result was <b>90% fewer downstream tokens</b> and <b>10% lower COGS</b>.</li>
+        <li><b>Goal‑driven orchestration.</b> The LLM keeps calling tools until it reaches a final decision, and structured output validation guards everything that leaves the pipeline.</li>
+        <li><b>Evaluation as a product.</b> Synthetic conversations cover edge cases and failure modes. Golden datasets and LLM‑as‑a‑judge track regressions, and dashboards turn prompt changes into data‑driven decisions.</li>
+        <li><b>Safe by default.</b> DSB evaluations covered hate, sexual harm, violence, self‑harm, jailbreaking and grounding, built with policy and RAI stakeholders. Localization keeps intent detection accurate across languages.</li>
+        <li><b>Shipping without breaking Teams.</b> Ring‑based deployment, flights, feature flags, change gates, backward compatibility and operational rollback controls.</li>
+      </ul>
+
+      <h3 class="mono">04 · my role</h3>
+      <p>I designed and built it, and I own it from end to end: from message preprocessing to rollout and on‑call. I lead its design reviews, act as the go‑to engineer for partner teams, and have onboarded and mentored two engineers who now own projects within it.</p>
+      <div class="case-metrics mono"><span>−90% tokens</span><span>−10% COGS</span><span>MCP</span><span>RAG</span><span>LLM‑as‑a‑judge</span><span>RAI</span></div>
+    </div>
+  </dialog>
+
+  <!-- ========== CASE: CASAONE ========== -->
+  <dialog id="case-casaone" class="modal case" style="--c:var(--v2)">
+    <div class="modal-inner">
+      <button class="close" data-close type="button" aria-label="Close">×</button>
+      <p class="mono dim">case_study / v2.0 / monolith-to-microservices.md</p>
+      <h2 class="serif">Monolith → microservices at CasaOne</h2>
+      <p class="case-lede">Turning a codebase that slowed the company down into a platform it could grow on.</p>
+
+      <h3 class="mono">01 · the problem</h3>
+      <p>Everything shipped together. One change meant redeploying everything, new product initiatives queued behind each other, and the business saw <b>10+ critical bugs a month</b>. Peak‑time load on order management was a recurring risk.</p>
+
+      <h3 class="mono">02 · the transformation</h3>
+      <svg class="diagram" viewBox="0 0 760 260" role="img" aria-label="A single monolith splits into independent services, including the order management system, a credit service and a sale-leaseback service, communicating through events.">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="currentColor"/></marker></defs>
+        <g class="node mono-lith"><rect x="20" y="60" width="180" height="140" rx="10"/><text x="110" y="120">Monolith</text><text x="110" y="142" class="s">one deploy · shared fate</text></g>
+        <path class="flow" d="M205 130 H285" marker-end="url(#ah2)"/>
+        <text x="245" y="118" class="tag">decompose</text>
+        <g class="node hot split s1"><rect x="300" y="20" width="170" height="52" rx="8"/><text x="385" y="42">Order Management</text><text x="385" y="59" class="s">event‑driven, distributed</text></g>
+        <g class="node hot split s2"><rect x="300" y="104" width="170" height="52" rx="8"/><text x="385" y="126">Credit service</text><text x="385" y="143" class="s">new credit policy · TDD</text></g>
+        <g class="node hot split s3"><rect x="300" y="188" width="170" height="52" rx="8"/><text x="385" y="210">Sale‑leaseback</text><text x="385" y="227" class="s">new service · TDD</text></g>
+        <g class="node bus"><rect x="520" y="20" width="60" height="220" rx="8"/><text x="550" y="135" transform="rotate(-90 550 130)">events</text></g>
+        <path class="flow" d="M470 46 H518"/><path class="flow" d="M470 130 H518"/><path class="flow" d="M470 214 H518"/>
+        <g class="node"><rect x="610" y="60" width="140" height="140" rx="10"/><text x="680" y="110">More services</text><text x="680" y="132" class="s">deploy independently</text><text x="680" y="150" class="s">ship in parallel</text></g>
+        <path class="flow" d="M580 130 H608"/>
+      </svg>
+
+      <h3 class="mono">03 · key decisions</h3>
+      <ul class="case-list">
+        <li><b>Independent deployment first.</b> Splitting by service boundaries let teams develop and ship separately, which <b>cut time to market for new initiatives in half</b>.</li>
+        <li><b>Events at the core.</b> Rebuilding the Order Management System as an event‑driven distributed system made it scalable and extensible, handling <b>50% more peak load</b>.</li>
+        <li><b>Correctness where money moves.</b> The new credit and sale‑leaseback services were built with test‑driven development, and they helped the company <b>secure $50M in debt financing from Credit Suisse</b>.</li>
+      </ul>
+
+      <h3 class="mono">04 · outcome</h3>
+      <div class="case-metrics mono"><span>2× faster time to market</span><span>critical bugs 10+ → 2–3/mo</span><span>+50% peak load</span><span>$50M financing</span></div>
+    </div>
+  </dialog>
+
+  <!-- ========== CASE: JOBGET ========== -->
+  <dialog id="case-jobget" class="modal case" style="--c:var(--v3)">
+    <div class="modal-inner">
+      <button class="close" data-close type="button" aria-label="Close">×</button>
+      <p class="mono dim">case_study / v3.0 / founding-engineer-jobget.md</p>
+      <h2 class="serif">Founding engineer at Jobget</h2>
+      <p class="case-lede">Nearly four years building a hiring marketplace's platform, layer by layer, from revenue to infrastructure.</p>
+
+      <h3 class="mono">01 · the starting point</h3>
+      <p>An early‑stage marketplace connecting employers and job seekers needed to earn money, find jobs fast, integrate with partners, and keep its services in sync, all with a small team and no platform group behind it.</p>
+
+      <h3 class="mono">02 · the platform I built</h3>
+      <svg class="diagram" viewBox="0 0 760 290" role="img" aria-label="Kafka event backbone connecting jobs, application tracking and billing services; Stripe payments; Elasticsearch search API for partners; XML feed ingestion; React and GraphQL dashboards; all on Amazon EKS with infrastructure as code.">
+        <g class="node"><rect x="20" y="20" width="150" height="52" rx="8"/><text x="95" y="42">XML feed ingestion</text><text x="95" y="59" class="s">job boards · employers</text></g>
+        <g class="node hot"><rect x="20" y="110" width="150" height="52" rx="8"/><text x="95" y="132">Jobs</text><text x="95" y="149" class="s">postings · core service</text></g>
+        <g class="node hot"><rect x="20" y="200" width="150" height="52" rx="8"/><text x="95" y="222">Application tracking</text><text x="95" y="239" class="s">core service</text></g>
+        <g class="node bus"><rect x="220" y="20" width="70" height="232" rx="8"/><text x="255" y="140" transform="rotate(-90 255 136)">Kafka events</text></g>
+        <path class="flow" d="M170 46 H218"/><path class="flow" d="M170 136 H218"/><path class="flow" d="M170 226 H218"/>
+        <g class="node hot"><rect x="340" y="20" width="170" height="52" rx="8"/><text x="425" y="42">Billing + Stripe</text><text x="425" y="59" class="s">20% of marketplace revenue</text></g>
+        <g class="node hot"><rect x="340" y="110" width="170" height="52" rx="8"/><text x="425" y="132">Search API</text><text x="425" y="149" class="s">Elasticsearch · +32% engagement</text></g>
+        <g class="node"><rect x="340" y="200" width="170" height="52" rx="8"/><text x="425" y="222">Resume · digest services</text><text x="425" y="239" class="s">3× load · fewer missed msgs</text></g>
+        <path class="flow" d="M290 46 H338"/><path class="flow" d="M290 136 H338"/><path class="flow" d="M290 226 H338"/>
+        <g class="node"><rect x="560" y="20" width="180" height="52" rx="8"/><text x="650" y="42">Partners</text><text x="650" y="59" class="s">search integrations</text></g>
+        <g class="node"><rect x="560" y="110" width="180" height="52" rx="8"/><text x="650" y="132">Internal dashboards</text><text x="650" y="149" class="s">React + GraphQL · 3s → &lt;400ms</text></g>
+        <path class="flow" d="M510 136 H530 V46 H558"/><path class="flow" d="M510 136 H558"/>
+        <g class="node eval"><rect x="560" y="200" width="180" height="52" rx="8"/><text x="650" y="222">Amazon EKS</text><text x="650" y="239" class="s">infrastructure as code</text></g>
+        <text x="380" y="282" class="tag">owned on‑call and incident response for core services, including job posting and billing</text>
+      </svg>
+
+      <h3 class="mono">03 · key decisions</h3>
+      <ul class="case-list">
+        <li><b>Monetization as engineering.</b> Integrating Stripe and leading the first monetization strategy turned the product into a business, contributing <b>20% of marketplace revenue</b>.</li>
+        <li><b>Rebuild, don't patch.</b> Replacing an MVC admin app with React and GraphQL took dashboards from <b>3s to under 400ms</b>.</li>
+        <li><b>Search is the product.</b> Rebuilding the job search API on Elasticsearch for partner integration improved results and lifted engagement by <b>up to 32%</b>.</li>
+        <li><b>Decouple with events.</b> A Kafka backbone let jobs, application tracking and billing react to each other asynchronously instead of through tight coupling.</li>
+        <li><b>Build the team, too.</b> I interviewed, onboarded, mentored 2–3 engineers day to day, set code review standards, and led projects end to end with product and design.</li>
+      </ul>
+      <div class="case-metrics mono"><span>20% revenue</span><span>3s → &lt;400ms</span><span>+32% engagement</span><span>3× load</span><span>Kafka · ES · EKS</span></div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>
