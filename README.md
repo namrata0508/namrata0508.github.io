@@ -10,6 +10,7 @@ Plain HTML/CSS/JS, so there's no build step and no dependencies.
 index.html                     content: story, chapters, case studies, quick view
 styles.css                     all styling (colors per version are CSS variables at the top)
 main.js                        boot sequence, scroll reveals, counters, funnel, modals, terminal
+audio.js                       original generative soundtrack + sound effects (Web Audio API, no audio files)
 assets/Namrata_Gupta_Resume.pdf  the downloadable résumé (optional: download buttons appear only when this file exists)
 .nojekyll                      tells GitHub Pages to serve files as-is
 ```
@@ -42,6 +43,18 @@ and point the domain's DNS at GitHub Pages.
 - **Boot log lines:** the `bootLines` array in `main.js`. The boot plays once per browser tab session.
   Visitors can skip it with the button or with Esc, Enter or Space, and it's skipped automatically
   when the visitor's system asks for reduced motion.
+
+## Sound
+
+Sound is **off by default**. Visitors turn it on with the "Sound" button in the top bar,
+the "best experienced with sound" link in the hero, or the terminal commands
+`sound on|off`, `music on|off`, `sfx on|off` and `mute`. The choice is remembered.
+
+- **Music:** an original ambient score in A minor (Am9 → Fmaj7 → Cmaj7 → G6), generated live,
+  with a randomized arpeggio, so it never loops exactly the same way.
+- **Effects:** keystroke clicks, enter/error tones, boot beeps, a chord when boot completes,
+  a chime per chapter (pitch rises with each version), and whooshes for case studies.
+- Tweak the chords, scale and volumes at the top of the MUSIC and SOUND EFFECTS sections in `audio.js`.
 
 ## Preview locally
 
