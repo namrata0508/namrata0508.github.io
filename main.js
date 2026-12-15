@@ -279,7 +279,7 @@ status    open to conversations · authorized to work in the US, no sponsorship 
     const on = arg === "on" ? true : arg === "off" ? false : !cur;
     if (kind === "music") A.setMusic(on); else if (kind === "sfx") A.setSfx(on); else A.setAll(on);
     const label = kind === "sound" ? "music + sfx" : kind;
-    return on ? `<span class="g">♪ ${label} on</span>${kind !== "sfx" ? ' <span class="m">— original ambient score, generated live in your browser</span>' : ""}`
+    return on ? `<span class="g">♪ ${label} on</span>${kind !== "sfx" ? ' <span class="m">— machine-room ambience, synthesized live in your browser</span>' : ""}`
               : `<span class="m">${label} off</span>`;
   }
 

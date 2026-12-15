@@ -1,7 +1,10 @@
 /*
- * namrata.os audio: an original generative ambient soundtrack + UI sound effects.
+ * namrata.os audio: an original machine-room ambience + dry terminal sound effects.
  * Everything is synthesized live with the Web Audio API: no audio files, no licensing.
  * Sound is OFF by default; the choice is remembered in localStorage.
+ *
+ * Theme: a system running in the dark. No melody. A low drone that slowly shifts,
+ * a soft server hum, a slow "alive" pulse, and faint telemetry blips.
  */
 (() => {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -15,44 +18,56 @@
     sfx: store.get("nos.sfx", "off") === "on",
   };
 
+  /* ---------------- LEVELS (tweak here) ---------------- */
+  const LEVEL = {
+    master: 0.5,   // overall
+    music: 0.12,   // ambience bus target
+    sfx: 0.55,     // effects bus
+  };
+
   let ctx, master, musicBus, sfxBus, reverb, delay, noiseBuf;
-  let musicTimer = null, musicPlaying = false, chordIdx = 0;
+  let musicPlaying = false, voices = [], timers = [];
 
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
   function init() {
     if (ctx || !AC) return !!ctx;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = LEVEL.master;
+    // gentle safety limiter
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = 0.01; comp.release.value = 0.3;
+    master.connect(comp).connect(ctx.destination);
 
-    // Reverb: generated impulse response (decaying stereo noise)
+    // Dark, short-ish room reverb (generated impulse response)
     reverb = ctx.createConvolver();
-    const len = ctx.sampleRate * 3.2;
+    const len = Math.floor(ctx.sampleRate * 2.4);
     const ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) {
       const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+      let lp = 0;
+      for (let i = 0; i < len; i++) { lp = lp * 0.82 + (Math.random() * 2 - 1) * 0.18; d[i] = lp * Math.pow(1 - i / len, 3); }
     }
     reverb.buffer = ir;
-    const revGain = ctx.createGain(); revGain.gain.value = 0.55;
+    const revGain = ctx.createGain(); revGain.gain.value = 0.6;
     reverb.connect(revGain).connect(master);
 
-    // Echo for the plucks
-    delay = ctx.createDelay(2); delay.delayTime.value = 0.42;
-    const fb = ctx.createGain(); fb.gain.value = 0.38;
-    const dl = ctx.createBiquadFilter(); dl.type = "lowpass"; dl.frequency.value = 2400;
+    // Echo for telemetry blips
+    delay = ctx.createDelay(2); delay.delayTime.value = 0.33;
+    const fb = ctx.createGain(); fb.gain.value = 0.3;
+    const dl = ctx.createBiquadFilter(); dl.type = "lowpass"; dl.frequency.value = 1800;
     delay.connect(dl).connect(fb).connect(delay);
     dl.connect(reverb);
 
     musicBus = ctx.createGain(); musicBus.gain.value = 0;
     musicBus.connect(master); musicBus.connect(reverb);
 
-    sfxBus = ctx.createGain(); sfxBus.gain.value = 0.9;
+    sfxBus = ctx.createGain(); sfxBus.gain.value = LEVEL.sfx;
     sfxBus.connect(master);
-    const sfxVerb = ctx.createGain(); sfxVerb.gain.value = 0.25;
+    const sfxVerb = ctx.createGain(); sfxVerb.gain.value = 0.15;
     sfxBus.connect(sfxVerb).connect(reverb);
 
-    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const nd = noiseBuf.getChannelData(0);
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     return true;
@@ -60,130 +75,171 @@
 
   function resume() { if (ctx && ctx.state === "suspended") ctx.resume(); }
 
-  /* ---------------- MUSIC ---------------- */
-  // A minor, cinematic and calm: Am9 → Fmaj7 → Cmaj7/E → G6add9
-  const chords = [
-    [45, 52, 55, 59, 60],
-    [41, 48, 52, 55, 57],
-    [40, 48, 55, 59, 64],
-    [43, 50, 55, 57, 59],
-  ];
-  const scale = [69, 72, 74, 76, 79, 81, 84, 86];
-  const CHORD_LEN = 8;
+  /* ---------------- AMBIENCE ---------------- */
+  // Slow root movement in A minor, low register: A → F → D → E (every 16 s, glided)
+  const roots = [33, 29, 26, 28];
+  const ROOT_LEN = 16;
 
-  function padVoice(midi, t, dur) {
-    const out = ctx.createGain();
-    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.Q.value = 0.6;
-    f.frequency.setValueAtTime(500, t);
-    f.frequency.linearRampToValueAtTime(1100 + Math.random() * 400, t + dur * 0.5);
-    f.frequency.linearRampToValueAtTime(600, t + dur);
-    const g = midi < 48 ? 0.07 : 0.045;
-    out.gain.setValueAtTime(0, t);
-    out.gain.linearRampToValueAtTime(g, t + 2.8);
-    out.gain.setValueAtTime(g, t + dur - 3);
-    out.gain.linearRampToValueAtTime(0, t + dur);
-    [-7, 7].forEach((cents) => {
-      const o = ctx.createOscillator();
-      o.type = "sawtooth"; o.frequency.value = mtof(midi); o.detune.value = cents;
-      o.connect(f); o.start(t); o.stop(t + dur + 0.1);
+  function lfo(rate, depth, target) {
+    const o = ctx.createOscillator(); o.frequency.value = rate;
+    const g = ctx.createGain(); g.gain.value = depth;
+    o.connect(g).connect(target); o.start();
+    voices.push(o);
+  }
+
+  function startAmbience() {
+    const t = ctx.currentTime;
+
+    // 1) Drone: root + fifth + octave, sines and a dark filtered saw
+    const droneFilter = ctx.createBiquadFilter(); droneFilter.type = "lowpass"; droneFilter.frequency.value = 260; droneFilter.Q.value = 0.8;
+    lfo(0.03, 90, droneFilter.frequency);
+    const droneGain = ctx.createGain(); droneGain.gain.value = 0.5;
+    droneFilter.connect(droneGain).connect(musicBus);
+    const drone = [
+      { off: 0, type: "sine", g: 0.5 },
+      { off: 7, type: "sine", g: 0.22 },
+      { off: 12, type: "sawtooth", g: 0.12, detune: -5 },
+      { off: 12, type: "sawtooth", g: 0.12, detune: 6 },
+      { off: 19, type: "triangle", g: 0.05 },
+    ].map((v) => {
+      const o = ctx.createOscillator(); o.type = v.type; o.detune.value = v.detune || 0;
+      o.frequency.value = mtof(roots[0] + v.off);
+      const g = ctx.createGain(); g.gain.value = v.g;
+      o.connect(g).connect(droneFilter); o.start(t);
+      voices.push(o);
+      return { o, off: v.off };
     });
-    const s = ctx.createOscillator(); s.type = "sine"; s.frequency.value = mtof(midi - 12);
-    const sg = ctx.createGain(); sg.gain.value = midi < 48 ? 0.5 : 0; s.connect(sg).connect(f);
-    s.start(t); s.stop(t + dur + 0.1);
-    f.connect(out).connect(musicBus);
-  }
+    let rootIdx = 0;
+    const moveRoot = () => {
+      if (!musicPlaying) return;
+      rootIdx = (rootIdx + 1) % roots.length;
+      const now = ctx.currentTime;
+      drone.forEach(({ o, off }) => o.frequency.setTargetAtTime(mtof(roots[rootIdx] + off), now, 2.5));
+    };
+    timers.push(setInterval(moveRoot, ROOT_LEN * 1000));
 
-  function pluck(midi, t, vel = 1) {
-    const o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = mtof(midi);
-    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = mtof(midi + 12);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.05 * vel, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
-    const g2 = ctx.createGain(); g2.gain.value = 0.25;
-    o.connect(g); o2.connect(g2).connect(g);
-    g.connect(musicBus); g.connect(delay);
-    o.start(t); o2.start(t); o.stop(t + 2); o2.stop(t + 2);
-  }
+    // 2) Server-room hum: band-limited noise with slow breathing
+    const hum = ctx.createBufferSource(); hum.buffer = noiseBuf; hum.loop = true;
+    const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 80;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700;
+    const humGain = ctx.createGain(); humGain.gain.value = 0.035;
+    lfo(0.07, 0.012, humGain.gain);
+    hum.connect(hp).connect(lp).connect(humGain).connect(musicBus);
+    hum.start(t); voices.push(hum);
+    // faint 50 Hz electrical hum
+    const mains = ctx.createOscillator(); mains.frequency.value = 50;
+    const mg = ctx.createGain(); mg.gain.value = 0.01;
+    mains.connect(mg).connect(musicBus); mains.start(t); voices.push(mains);
 
-  function scheduleChord(t) {
-    const ch = chords[chordIdx % chords.length];
-    ch.forEach((m) => padVoice(m, t, CHORD_LEN + 2.5));
-    // sparse, generative arpeggio: a few notes per chord, never the same twice
-    const n = 3 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < n; i++) {
-      const when = t + 0.8 + Math.random() * (CHORD_LEN - 1.5);
-      pluck(scale[Math.floor(Math.random() * scale.length)], when, 0.6 + Math.random() * 0.4);
-    }
-    chordIdx++;
-    const next = t + CHORD_LEN;
-    musicTimer = setTimeout(() => { if (musicPlaying) scheduleChord(next); }, Math.max(0, (next - ctx.currentTime - 1.5) * 1000));
+    // 3) Slow "system alive" pulse: a soft sub thump every 4 s
+    const pulse = () => {
+      if (!musicPlaying) return;
+      const now = ctx.currentTime + 0.05;
+      const o = ctx.createOscillator(); o.type = "sine";
+      o.frequency.setValueAtTime(70, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.5);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(0.16, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      o.connect(g).connect(musicBus); o.start(now); o.stop(now + 1);
+    };
+    timers.push(setInterval(pulse, 4000));
+
+    // 4) Telemetry: sparse, faint, short digital blips (random timing, never a tune)
+    const blip = () => {
+      if (!musicPlaying) return;
+      const now = ctx.currentTime + 0.05;
+      const n = 1 + Math.floor(Math.random() * 3);
+      const base = [1760, 2093, 2637, 3136][Math.floor(Math.random() * 4)];
+      const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (pan) pan.pan.value = Math.random() * 1.6 - 0.8;
+      for (let i = 0; i < n; i++) {
+        const tt = now + i * 0.07;
+        const o = ctx.createOscillator(); o.type = "square"; o.frequency.value = base;
+        const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = base; f.Q.value = 6;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, tt); g.gain.linearRampToValueAtTime(0.025, tt + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05);
+        o.connect(f).connect(g);
+        if (pan) { g.connect(pan); } else { g.connect(musicBus); g.connect(delay); }
+        o.start(tt); o.stop(tt + 0.06);
+      }
+      if (pan) { pan.connect(musicBus); pan.connect(delay); }
+      timers.push(setTimeout(blip, 3500 + Math.random() * 6000));
+    };
+    timers.push(setTimeout(blip, 2500));
   }
 
   function startMusic() {
     if (!init() || musicPlaying) return;
     resume();
     musicPlaying = true;
-    const t = ctx.currentTime + 0.1;
+    voices = []; timers = [];
+    startAmbience();
+    const t = ctx.currentTime;
     musicBus.gain.cancelScheduledValues(t);
     musicBus.gain.setValueAtTime(musicBus.gain.value, t);
-    musicBus.gain.linearRampToValueAtTime(0.6, t + 2.5);
-    scheduleChord(t);
+    musicBus.gain.linearRampToValueAtTime(LEVEL.music, t + 4);
   }
 
   function stopMusic() {
     if (!ctx || !musicPlaying) return;
     musicPlaying = false;
-    clearTimeout(musicTimer);
+    timers.forEach((id) => { clearInterval(id); clearTimeout(id); });
     const t = ctx.currentTime;
     musicBus.gain.cancelScheduledValues(t);
     musicBus.gain.setValueAtTime(musicBus.gain.value, t);
-    musicBus.gain.linearRampToValueAtTime(0, t + 1.2);
+    musicBus.gain.linearRampToValueAtTime(0, t + 1.5);
+    const old = voices; voices = [];
+    setTimeout(() => old.forEach((v) => { try { v.stop(); } catch {} }), 1700);
   }
 
-  /* ---------------- SOUND EFFECTS ---------------- */
-  function tone(freq, t, dur, { type = "sine", vol = 0.2, attack = 0.005, to = null } = {}) {
+  /* ---------------- SOUND EFFECTS (dry, mechanical, terminal) ---------------- */
+  function tone(freq, t, dur, { type = "sine", vol = 0.1, attack = 0.003, to = null, lp = null } = {}) {
     const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
     if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(vol, t + attack);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g).connect(sfxBus);
+    let node = o;
+    if (lp) { const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = lp; o.connect(f); node = f; }
+    node.connect(g).connect(sfxBus);
     o.start(t); o.stop(t + dur + 0.05);
   }
 
-  function noise(t, dur, { freq = 3000, q = 1.5, vol = 0.15, to = null } = {}) {
+  function noise(t, dur, { freq = 3000, q = 1.5, vol = 0.1, to = null, type = "bandpass" } = {}) {
     const s = ctx.createBufferSource(); s.buffer = noiseBuf;
-    const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = q;
+    const f = ctx.createBiquadFilter(); f.type = type; f.Q.value = q;
     f.frequency.setValueAtTime(freq, t);
     if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur);
     const g = ctx.createGain();
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f).connect(g).connect(sfxBus);
-    s.start(t); s.stop(t + dur + 0.02);
+    s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.02);
   }
 
-  const chapterNotes = { v1: 69, v2: 72, v3: 76, v4: 79, impact: 81, v5: 84, top: 64 };
-
   const effects = {
-    key: (t) => { noise(t, 0.03, { freq: 2600 + Math.random() * 1400, q: 2, vol: 0.2 }); tone(1900 + Math.random() * 300, t, 0.02, { type: "square", vol: 0.012 }); },
-    back: (t) => noise(t, 0.04, { freq: 1500, q: 2, vol: 0.1 }),
-    enter: (t) => { noise(t, 0.05, { freq: 1200, q: 1, vol: 0.12 }); tone(660, t + 0.01, 0.08, { vol: 0.08 }); tone(990, t + 0.07, 0.12, { vol: 0.07 }); },
-    error: (t) => { tone(160, t, 0.22, { type: "sawtooth", vol: 0.05, to: 110 }); tone(164, t, 0.22, { type: "square", vol: 0.025, to: 112 }); },
-    success: (t) => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, t + i * 0.08, 0.5, { vol: 0.07 })),
-    boot: (t) => tone(1320, t, 0.05, { type: "square", vol: 0.025 }),
-    bootDone: (t) => { tone(220, t, 2.2, { vol: 0.09, attack: 0.02 }); tone(330, t + 0.05, 2.2, { vol: 0.06, attack: 0.02 }); tone(440, t + 0.1, 2.4, { vol: 0.05, attack: 0.02 }); tone(659.25, t + 0.15, 2.6, { vol: 0.04, attack: 0.02 }); },
-    open: (t) => { noise(t, 0.35, { freq: 400, to: 2800, q: 0.8, vol: 0.08 }); tone(880, t + 0.12, 0.4, { vol: 0.04 }); },
-    close: (t) => noise(t, 0.25, { freq: 2400, to: 400, q: 0.8, vol: 0.06 }),
-    click: (t) => tone(1200, t, 0.04, { vol: 0.04 }),
-    chapter: (t, id) => {
-      const m = chapterNotes[id] ?? 72;
-      tone(mtof(m), t, 2.2, { vol: 0.06, attack: 0.01 });
-      tone(mtof(m) * 2.76, t, 0.9, { vol: 0.015, attack: 0.005 });
-      tone(mtof(m - 12), t, 2.4, { vol: 0.03, attack: 0.02 });
-    },
+    // soft mechanical key tick
+    key: (t) => { noise(t, 0.018, { freq: 3800 + Math.random() * 1200, q: 3, vol: 0.15 }); noise(t, 0.012, { freq: 900, q: 1, vol: 0.08 }); },
+    back: (t) => noise(t, 0.02, { freq: 2200, q: 3, vol: 0.07 }),
+    // return key: low mechanical thunk + a tiny data chirp
+    enter: (t) => { noise(t, 0.045, { freq: 600, q: 1, vol: 0.2 }); tone(1568, t + 0.03, 0.035, { type: "square", vol: 0.012, lp: 3000 }); },
+    // unknown command: short low double buzz
+    error: (t) => { tone(98, t, 0.09, { type: "square", vol: 0.05, lp: 500 }); tone(98, t + 0.13, 0.09, { type: "square", vol: 0.05, lp: 500 }); },
+    // access granted: two clean digital tones
+    success: (t) => { tone(880, t, 0.08, { type: "square", vol: 0.02, lp: 2500 }); tone(1318.5, t + 0.09, 0.14, { type: "square", vol: 0.02, lp: 2500 }); },
+    // each boot log line: tiny dry tick
+    boot: (t) => tone(2093, t, 0.025, { type: "square", vol: 0.012, lp: 3500 }),
+    // boot complete: deep power-up swell
+    bootDone: (t) => { tone(41, t, 2.4, { vol: 0.09, attack: 0.4, to: 55 }); noise(t, 1.6, { freq: 200, to: 1600, q: 0.7, vol: 0.03 }); },
+    // sound turned on: same family, shorter
+    powerOn: (t) => { tone(45, t, 1.4, { vol: 0.07, attack: 0.15, to: 55 }); noise(t, 0.9, { freq: 250, to: 1400, q: 0.7, vol: 0.03 }); },
+    // case study open/close: short servo sweep
+    open: (t) => noise(t, 0.28, { freq: 300, to: 1800, q: 1.2, vol: 0.1 }),
+    close: (t) => noise(t, 0.22, { freq: 1600, to: 300, q: 1.2, vol: 0.05 }),
+    // entering a chapter: low "module loaded" hit, no bells
+    chapter: (t) => { tone(55, t, 0.7, { vol: 0.06, attack: 0.01, to: 45 }); noise(t, 0.15, { freq: 1200, q: 2, vol: 0.03 }); tone(1046.5, t + 0.05, 0.05, { type: "square", vol: 0.008, lp: 2500 }); },
   };
 
   let lastKey = 0;
@@ -206,7 +262,7 @@
     if (on) { init(); resume(); }
     emit();
   }
-  function setAll(on) { setSfx(on); setMusic(on); if (on) sfx("success"); }
+  function setAll(on) { setSfx(on); setMusic(on); if (on) sfx("powerOn"); }
 
   // If the visitor turned sound on during a previous visit, resume on their first interaction
   // (browsers don't allow audio before a click or key press).

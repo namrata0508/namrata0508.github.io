@@ -50,11 +50,12 @@ Sound is **off by default**. Visitors turn it on with the "Sound" button in the 
 the "best experienced with sound" link in the hero, or the terminal commands
 `sound on|off`, `music on|off`, `sfx on|off` and `mute`. The choice is remembered.
 
-- **Music:** an original ambient score in A minor (Am9 → Fmaj7 → Cmaj7 → G6), generated live,
-  with a randomized arpeggio, so it never loops exactly the same way.
-- **Effects:** keystroke clicks, enter/error tones, boot beeps, a chord when boot completes,
-  a chime per chapter (pitch rises with each version), and whooshes for case studies.
-- Tweak the chords, scale and volumes at the top of the MUSIC and SOUND EFFECTS sections in `audio.js`.
+- **Music:** an original, low machine-room ambience generated live: a slow drone in A minor
+  (A → F → D → E), a soft server hum, a slow "system alive" pulse and faint telemetry blips. No melody.
+- **Effects:** dry terminal sounds: key ticks, a return-key thunk, a low buzz for unknown commands,
+  boot ticks, a deep power-up when boot completes, a low "module loaded" hit per chapter, and servo
+  sweeps for case studies.
+- Overall volumes are in the `LEVEL` block at the top of `audio.js`.
 
 ## Preview locally
 
