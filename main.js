@@ -2,8 +2,6 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const A = window.NOS_AUDIO || { sfx() {}, setAll() {}, setMusic() {}, setSfx() {}, supported: false, state: {} };
-  const sfx = (n, a) => A.sfx(n, a);
 
   /* ---------------- PDF: show download links only if the file exists ---------------- */
   const PDF = "assets/Namrata_Gupta_Resume.pdf";
@@ -49,11 +47,10 @@
         const tag = kind === "ok" ? '<span class="ok">[  OK  ]</span> ' : kind === "wait" ? '<span class="wait">[  ..  ]</span> ' : "";
         const cls = kind === "m" ? ' class="hl"' : "";
         log.insertAdjacentHTML("beforeend", `<span${cls}>${tag}${text}</span>\n`);
-        if (text) sfx("boot");
         setTimeout(step, i < 3 ? 260 : 330 + Math.random() * 180);
       } else {
         log.lastElementChild?.classList.add("cursor");
-        setTimeout(() => { $("#boot-title").classList.add("show"); sfx("bootDone"); }, 350);
+        setTimeout(() => { $("#boot-title").classList.add("show"); }, 350);
         setTimeout(finishBoot, 2200);
       }
     };
@@ -124,13 +121,11 @@
   const railLinks = $$(".rail a");
   const sections = railLinks.map((a) => document.getElementById(a.dataset.rail)).filter(Boolean);
   const grid = $(".grid-bg");
-  let lastSection = null;
   function onScroll() {
     const y = window.scrollY + window.innerHeight * 0.4;
     let current = sections[0];
     sections.forEach((s) => { if (s.offsetTop <= y) current = s; });
     railLinks.forEach((a) => a.classList.toggle("active", a.dataset.rail === current.id));
-    if (current.id !== lastSection) { if (lastSection !== null) sfx("chapter", current.id); lastSection = current.id; }
     if (grid && !reduced) grid.style.setProperty("--gy", `${(window.scrollY * 0.25).toFixed(1)}px`);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -141,13 +136,11 @@
     const d = document.getElementById(id);
     if (!d) return false;
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
-    sfx("open");
     return true;
   }
   $$("[data-open]").forEach((b) => b.addEventListener("click", () => openModal(b.dataset.open)));
   $$("dialog").forEach((d) => {
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
-    d.addEventListener("close", () => sfx("close"));
   });
 
   /* ---------------- DIFF MARKERS ---------------- */
@@ -203,9 +196,6 @@
   contact           get in touch
   resume            download the PDF
   quick             the no-story résumé view
-  sound on|off      music + sound effects
-  music on|off      just the soundtrack
-  sfx on|off        just the terminal sounds
   clear             clear the screen`,
     whoami: () => `<b>Namrata Gupta</b> — software engineer, 9+ years.
 I design and build production AI systems: currently the agentic pipeline
@@ -260,28 +250,13 @@ status    open to conversations · authorized to work in the US, no sponsorship 
       return `<span class="m">downloading Namrata_Gupta_Resume.pdf…</span>`;
     },
     quick: () => { setTimeout(() => openModal("quick"), 200); return `<span class="m">opening quick view…</span>`; },
-    hire: () => { sfx("success"); return `<span class="g">✓ excellent decision.</span> run 'contact' to schedule.`; },
-    sound: (arg) => audioCmd("sound", arg),
-    music: (arg) => audioCmd("music", arg),
-    sfx: (arg) => audioCmd("sfx", arg),
-    mute: () => audioCmd("sound", "off"),
+    hire: () => `<span class="g">✓ excellent decision.</span> run 'contact' to schedule.`,
     sudo: (arg) => arg && arg.includes("hire") ? commands.hire() : `nice try. <span class="m">permission granted only to 'sudo hire namrata'.</span>`,
     clear: () => { out.innerHTML = ""; return null; },
     pwd: () => "/home/guest/namrata.os",
     date: () => new Date().toString(),
     exit: () => `<span class="m">there is no exit — only the next version. (scroll down)</span>`,
   };
-
-  function audioCmd(kind, arg) {
-    if (!A.supported) return `audio isn't supported in this browser.`;
-    const s = A.state;
-    const cur = kind === "music" ? s.music : kind === "sfx" ? s.sfx : (s.music || s.sfx);
-    const on = arg === "on" ? true : arg === "off" ? false : !cur;
-    if (kind === "music") A.setMusic(on); else if (kind === "sfx") A.setSfx(on); else A.setAll(on);
-    const label = kind === "sound" ? "music + sfx" : kind;
-    return on ? `<span class="g">♪ ${label} on</span>${kind !== "sfx" ? ' <span class="m">— machine-room ambience, synthesized live in your browser</span>' : ""}`
-              : `<span class="m">${label} off</span>`;
-  }
 
   function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
@@ -300,7 +275,6 @@ status    open to conversations · authorized to work in the US, no sponsorship 
     history.push(line); hIdx = history.length;
     const [name, ...rest] = line.split(/\s+/);
     const fn = commands[name.toLowerCase()];
-    sfx(fn ? "enter" : "error");
     const res = fn ? fn(rest.join(" ")) : `command not found: ${esc(name)} <span class="m">— type 'help'</span>`;
     if (res !== null && res !== undefined) print(res);
   }
@@ -310,8 +284,6 @@ status    open to conversations · authorized to work in the US, no sponsorship 
 
   $("#term-form").addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Backspace") sfx("back");
-    else if (e.key.length === 1) sfx("key");
     if (e.key === "ArrowUp" && history.length) { hIdx = Math.max(0, hIdx - 1); input.value = history[hIdx]; e.preventDefault(); }
     if (e.key === "ArrowDown") { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ""; e.preventDefault(); }
     if (e.key === "Tab") {
@@ -333,23 +305,6 @@ status    open to conversations · authorized to work in the US, no sponsorship 
     }
   });
   $$('a[href="#terminal"]').forEach((a) => a.addEventListener("click", () => setTimeout(() => input.focus({ preventScroll: true }), 700)));
-
-  /* ---------------- SOUND TOGGLE ---------------- */
-  const soundBtn = $("#sound-toggle");
-  const hint = $("#sound-hint");
-  function renderSound() {
-    const s = A.state;
-    const any = !!(s.music || s.sfx);
-    soundBtn.setAttribute("aria-pressed", String(any));
-    soundBtn.classList.toggle("playing", !!s.music);
-    $(".sound-lbl", soundBtn).textContent = any ? (s.music ? "Sound on" : "SFX on") : "Sound off";
-    if (hint) hint.classList.toggle("gone", any);
-  }
-  if (!A.supported) { soundBtn.hidden = true; if (hint) hint.hidden = true; }
-  soundBtn.addEventListener("click", () => A.setAll(!(A.state.music || A.state.sfx)));
-  if (hint) hint.addEventListener("click", () => A.setAll(true));
-  window.addEventListener("nos-audio", renderSound);
-  renderSound();
 
   runBoot();
 })();
